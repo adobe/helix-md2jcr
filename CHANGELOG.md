@@ -1,3 +1,10 @@
+## [1.5.28](https://github.com/adobe/helix-md2jcr/compare/v1.5.27...v1.5.28) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @adobe/mdast-util-gridtables to v4.0.26 ([#261](https://github.com/adobe/helix-md2jcr/issues/261)) ([e8fbd98](https://github.com/adobe/helix-md2jcr/commit/e8fbd984eec4a9706d43197b8cfe2df3bcea048f))
+
 ## [1.5.27](https://github.com/adobe/helix-md2jcr/compare/v1.5.26...v1.5.27) (2026-11-27)
 
 
