@@ -61,6 +61,21 @@
       }
     },
     {
+      "title": "Media Card",
+      "id": "media-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Media Card",
+              "model": "media-card"
+            }
+          }
+        }
+      }
+    },
+    {
       "title": "DM Cards",
       "id": "dm-cards",
       "plugins": {
@@ -151,6 +166,11 @@
           "multi": false
         },
         {
+          "component": "custom-asset-namespace:custom-asset-mimetype",
+          "valueType": "string",
+          "name": "imageMimeType"
+        },
+        {
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
@@ -185,6 +205,30 @@
           "valueType": "string",
           "name": "card_imageTitle",
           "label": "Alt Text"
+        }
+      ]
+    },
+    {
+      "id": "media-card",
+      "fields": [
+        {
+          "component": "custom-asset-namespace:custom-asset",
+          "valueType": "string",
+          "name": "card_image",
+          "label": "Image",
+          "configUrl": "/content/dam/site/asset-selector.json"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "card_imageTitle",
+          "label": "Alt Text"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "card_text",
+          "label": "Text"
         }
       ]
     },
