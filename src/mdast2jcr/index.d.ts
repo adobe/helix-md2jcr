@@ -10,6 +10,13 @@
  * governing permissions and limitations under the License.
  */
 
+export interface FieldOption {
+  name?: string;
+  value?: string;
+  children?: FieldOption[];
+  [key: string]: unknown;
+}
+
 /**
  * The Field object that represents a field in the model.
  *
@@ -18,13 +25,17 @@
 export interface FieldDef {
   component: 'group' | 'aem-tag' | 'aem-content' | 'boolean' | 'checkbox-group' | 'container' |
       'aem-content-fragment' | 'date-time' | 'aem-experience-fragment' | 'multiselect' |
-      'number' | 'radio-group' | 'reference' | 'richtext' | 'select' | 'tab' | 'text';
-  valueType: string;
+      'number' | 'radio-group' | 'reference' | 'richtext' | 'select' | 'tab' | 'text' |
+      (string & {});
+  valueType?: string;
   name: string;
-  label: string;
-  value?: string;
+  label?: string;
+  value?: string | number | boolean | string[];
   multi?: boolean;
+  options?: FieldOption[];
+  configUrl?: string;
   fields?: FieldDef[]; // for nested fields that have a component value type "group"
+  [key: string]: unknown;
 }
 
 /**

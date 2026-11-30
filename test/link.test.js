@@ -13,6 +13,7 @@
 /* eslint-env mocha */
 import assert from 'assert';
 import link from '../src/mdast2jcr/hb/partials/supports/link.js';
+import mdast2jcr from '../src/mdast2jcr/index.js';
 
 describe('Link Helper Tests', () => {
   let node;
@@ -58,6 +59,128 @@ describe('Link Helper Tests', () => {
     const properties = link.getProperties(child);
     assert(properties.href === 'https://adobe.com');
     assert(properties.text === 'Adobe');
+    assert.strictEqual(properties.title, '');
+  });
+
+  it('verify link properties with title', () => {
+    const url = 'https://delivery-p12345-e67890.adobeaemcloud.com/adobe/assets/urn:aaid:aem:12345/as/hero.avif';
+    const child = {
+      type: 'paragraph',
+      children: [
+        {
+          type: 'link',
+          url,
+          title: 'Hero banner alt text',
+          children: [
+            {
+              type: 'text',
+              value: url,
+            },
+          ],
+        },
+      ],
+    };
+    const properties = link.getProperties(child);
+    assert.strictEqual(properties.href, url);
+    assert.strictEqual(properties.text, url);
+    assert.strictEqual(properties.title, 'Hero banner alt text');
+  });
+
+  it('verify link properties with empty or null title', () => {
+    const url = 'https://s7d1.scene7.com/is/image/org/hero?wid=800';
+    for (const title of ['', null]) {
+      const child = {
+        type: 'paragraph',
+        children: [
+          {
+            type: 'link',
+            url,
+            title,
+            children: [{ type: 'text', value: url }],
+          },
+        ],
+      };
+      const properties = link.getProperties(child);
+      assert.strictEqual(properties.href, url);
+      assert.strictEqual(properties.text, url);
+      assert.strictEqual(properties.title, '');
+    }
+  });
+
+  it('omits empty title attribute for programmatic mdast links with title: ""', async () => {
+    const url = 'https://s7d1.scene7.com/is/image/org/hero?wid=800';
+    const makeLink = () => ({
+      type: 'link',
+      url,
+      title: '',
+      children: [{ type: 'text', value: url }],
+    });
+    const mdast = {
+      type: 'root',
+      children: [
+        {
+          type: 'gridTable',
+          children: [
+            {
+              type: 'gtHeader',
+              children: [{
+                type: 'gtRow',
+                children: [{
+                  type: 'gtCell',
+                  children: [{ type: 'paragraph', children: [{ type: 'text', value: 'Hero' }] }],
+                }],
+              }],
+            },
+            {
+              type: 'gtBody',
+              children: [{
+                type: 'gtRow',
+                children: [{
+                  type: 'gtCell',
+                  children: [{ type: 'paragraph', children: [makeLink()] }],
+                }],
+              }],
+            },
+          ],
+        },
+        { type: 'paragraph', children: [makeLink()] },
+        { type: 'paragraph', children: [{ type: 'strong', children: [makeLink()] }] },
+        { type: 'paragraph', children: [{ type: 'emphasis', children: [makeLink()] }] },
+      ],
+    };
+
+    const xml = await mdast2jcr(mdast, {
+      models: [{
+        id: 'hero',
+        fields: [
+          { component: 'custom-asset-namespace:custom-asset', name: 'image', configUrl: '/config.json' },
+          { component: 'text', name: 'imageTitle' },
+        ],
+      }],
+      definition: {
+        groups: [{
+          title: 'Blocks',
+          id: 'blocks',
+          components: [{
+            title: 'Hero',
+            id: 'hero',
+            plugins: {
+              xwalk: {
+                page: {
+                  resourceType: 'core/franklin/components/block/v1/block',
+                  template: { name: 'Hero', model: 'hero' },
+                },
+              },
+            },
+          }],
+        }],
+      },
+      filters: [],
+    });
+
+    assert.ok(xml.includes(`image="${url}"`));
+    assert.strictEqual(xml.includes('imageTitle='), false);
+    assert.strictEqual(xml.includes('linkTitle='), false);
   });
 
   it('verify link properties with no text', () => {
