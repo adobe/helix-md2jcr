@@ -24,7 +24,7 @@ function link(context) {
     link: url,
     linkText: toString(context),
   };
-  if (title != null) {
+  if (title) {
     attributes.linkTitle = title;
   }
 

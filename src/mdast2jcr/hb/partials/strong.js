@@ -24,7 +24,7 @@ function strong(context) {
     linkText: toString(child),
     linkType: 'primary',
   };
-  if (title != null) {
+  if (title) {
     attributes.linkTitle = title;
   }
 

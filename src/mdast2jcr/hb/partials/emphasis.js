@@ -25,7 +25,7 @@ function emphasis(context) {
     linkText: toString(child),
     linkType: 'secondary',
   };
-  if (title != null) {
+  if (title) {
     attributes.linkTitle = title;
   }
 
