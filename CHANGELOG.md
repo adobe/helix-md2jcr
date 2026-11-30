@@ -1,3 +1,10 @@
+## [1.5.29](https://github.com/adobe/helix-md2jcr/compare/v1.5.28...v1.5.29) (2026-11-30)
+
+
+### Bug Fixes
+
+* widen FieldDef.component for custom UE fields and add DM link-image tests ([#260](https://github.com/adobe/helix-md2jcr/issues/260)) ([d9c389e](https://github.com/adobe/helix-md2jcr/commit/d9c389e49c1ce2d73dbdb5f99fe2cebf4254d9dd))
+
 ## [1.5.28](https://github.com/adobe/helix-md2jcr/compare/v1.5.27...v1.5.28) (2026-11-29)
 
 
