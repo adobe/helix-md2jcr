@@ -1,3 +1,10 @@
+## [1.5.31](https://github.com/adobe/helix-md2jcr/compare/v1.5.30...v1.5.31) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @adobe/helix-markdown-support to v7.1.32 ([#263](https://github.com/adobe/helix-md2jcr/issues/263)) ([71b223b](https://github.com/adobe/helix-md2jcr/commit/71b223b7314ddeb6e5b7cf63f42e371044153737))
+
 ## [1.5.30](https://github.com/adobe/helix-md2jcr/compare/v1.5.29...v1.5.30) (2026-12-01)
 
 
