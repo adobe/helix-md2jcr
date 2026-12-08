@@ -1,3 +1,10 @@
+## [1.5.33](https://github.com/adobe/helix-md2jcr/compare/v1.5.32...v1.5.33) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update external fixes ([#265](https://github.com/adobe/helix-md2jcr/issues/265)) ([08df77d](https://github.com/adobe/helix-md2jcr/commit/08df77dbea2794de04b3414fce4570a110651281))
+
 ## [1.5.32](https://github.com/adobe/helix-md2jcr/compare/v1.5.31...v1.5.32) (2026-12-06)
 
 
