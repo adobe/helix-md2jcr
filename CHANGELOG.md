@@ -1,3 +1,10 @@
+## [1.5.35](https://github.com/adobe/helix-md2jcr/compare/v1.5.34...v1.5.35) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency image-size to v2.3.0 ([#267](https://github.com/adobe/helix-md2jcr/issues/267)) ([c020100](https://github.com/adobe/helix-md2jcr/commit/c02010047883dd06571f911e6df6ffeb244d0992))
+
 ## [1.5.34](https://github.com/adobe/helix-md2jcr/compare/v1.5.33...v1.5.34) (2026-12-09)
 
 
